@@ -8,7 +8,7 @@ CREATE TABLE pengguna (
   peran         VARCHAR(20)  NOT NULL,
   PRIMARY KEY (pengguna_id),
   UNIQUE (username),
-  CHECK (peran IN ('admin','dokter','resepsionis','pasien'))
+  CHECK (peran IN ('pasien','resepsionis','dokter','kasir','manajer','penjamin'))
 ) ENGINE=InnoDB;
 
 CREATE TABLE tindakan (
@@ -79,7 +79,7 @@ CREATE TABLE jadwal_praktik (
   jam_selesai TIME NOT NULL,
   PRIMARY KEY (jadwal_id),
   UNIQUE (dokter_id, hari, jam_mulai),
-  CHECK (hari IN ('Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu')),
+  CHECK (hari IN ('senin','selasa','rabu','kamis','jumat','sabtu','minggu')),
   CHECK (jam_selesai > jam_mulai),
   CONSTRAINT fk_jadwal_dokter
     FOREIGN KEY (dokter_id) REFERENCES dokter(dokter_id)
@@ -93,10 +93,10 @@ CREATE TABLE kunjungan (
   tanggal       DATE NOT NULL,
   jam           TIME NOT NULL,
   nomor_antrean INT NULL,
-  status        VARCHAR(15) NOT NULL DEFAULT 'terjadwal',
+  status        VARCHAR(25) NOT NULL DEFAULT 'terjadwal',
   PRIMARY KEY (kunjungan_id),
   CHECK (nomor_antrean IS NULL OR nomor_antrean > 0),
-  CHECK (status IN ('terjadwal','menunggu','diperiksa','selesai','batal')),
+  CHECK (status IN ('terjadwal','menunggu','diperiksa','menunggu_pembayaran','selesai','dibatalkan','tidak_hadir')),
   CONSTRAINT fk_kunjungan_pasien
     FOREIGN KEY (pasien_id) REFERENCES pasien(pasien_id)
     ON DELETE RESTRICT ON UPDATE CASCADE,
@@ -110,10 +110,10 @@ CREATE TABLE pengingat (
   kunjungan_id INT NOT NULL,
   waktu_kirim  DATETIME NOT NULL,
   saluran      VARCHAR(20) NOT NULL,
-  status_kirim VARCHAR(15) NOT NULL DEFAULT 'menunggu',
+  status_kirim VARCHAR(15) NOT NULL DEFAULT 'terkirim',
   PRIMARY KEY (pengingat_id),
-  CHECK (saluran IN ('whatsapp','sms','email')),
-  CHECK (status_kirim IN ('menunggu','terkirim','gagal')),
+  CHECK (saluran IN ('web','whatsapp','email')),
+  CHECK (status_kirim IN ('terkirim','gagal')),
   CONSTRAINT fk_pengingat_kunjungan
     FOREIGN KEY (kunjungan_id) REFERENCES kunjungan(kunjungan_id)
     ON DELETE RESTRICT ON UPDATE CASCADE
@@ -182,7 +182,7 @@ CREATE TABLE pembayaran (
   metode        VARCHAR(20) NOT NULL,
   PRIMARY KEY (pembayaran_id),
   CHECK (jumlah_bayar > 0),
-  CHECK (metode IN ('tunai','transfer','kartu','qris')),
+  CHECK (metode IN ('tunai','transfer','debit')),
   CONSTRAINT fk_pembayaran_tagihan
     FOREIGN KEY (tagihan_id) REFERENCES tagihan(tagihan_id)
     ON DELETE RESTRICT ON UPDATE CASCADE
@@ -212,7 +212,7 @@ CREATE TABLE klaim_asuransi (
   tanggal_ajuan DATE NOT NULL,
   PRIMARY KEY (klaim_id),
   CHECK (jumlah_klaim > 0),
-  CHECK (status_klaim IN ('diajukan','disetujui','ditolak','dibayar')),
+  CHECK (status_klaim IN ('diajukan','diproses','disetujui','ditolak')),
   CONSTRAINT fk_klaim_tagihan
     FOREIGN KEY (tagihan_id) REFERENCES tagihan(tagihan_id)
     ON DELETE RESTRICT ON UPDATE CASCADE,
