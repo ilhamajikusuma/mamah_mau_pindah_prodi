@@ -27,5 +27,4 @@ Manajemen akun & hak akses, pemesanan & pengingat jadwal, antrean pasien, rekam 
 | -------- | ------------------------ | ---------------------------------- |
 | 25523172 | Ilham Aji Kusuma         | Backend dan Basis Data             |
 | 25523027 | Arvianta Satya Pramadani | Desain antarmuka & spesifikasi MVP |
-| 25523276 | Nazla Cahyani Sofyan     | Pengujian mutu & UAT               |
-| 25523177 | Zyeriel E.F. Budjang     | Dokumentasi & pelaporan            |
+| 25523276 | Nazla Cahyani Sofyan     | Pengujian mutu, dokumentasi & UAT  |
