@@ -1,5 +1,3 @@
-# mamah_mau_pindah_prodi
-
 # DentaCare
 
 Sistem informasi klinik gigi berbasis web untuk penjadwalan pasien dan rekam medis elektronik.
