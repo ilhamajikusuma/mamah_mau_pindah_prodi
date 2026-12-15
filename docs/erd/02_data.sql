@@ -1,6 +1,5 @@
 USE dentacare;
 
--- Password semua akun demo: password123
 INSERT INTO pengguna (pengguna_id, username, password_hash, peran) VALUES
 (1, 'pasien1',      '$2y$10$GZeaMo4iV0Jkr38WWMlzYurvMqYo93ySdu4uz8TsNU6XUUWLFRcc6', 'pasien'),
 (2, 'resepsionis1', '$2y$10$GZeaMo4iV0Jkr38WWMlzYurvMqYo93ySdu4uz8TsNU6XUUWLFRcc6', 'resepsionis'),
